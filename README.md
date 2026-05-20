@@ -149,3 +149,14 @@ Thanks to the following contributors:
 Thanks to the following in-depth research on our project:
 
 - *因子选股系列之九十五: DFQ强化学习因子组合挖掘系统*
+
+## Indian Markets (NIFTY) — Phase 1 Adapter
+
+This adapter enables AlphaGen to interface with Indian NIFTY 1-minute intraday data, incorporating both spot and VIX features. It implements a custom data loader that respects strict-less-than lookahead safety, ensuring that at any evaluation time T, only data with a timestamp strictly less than T is visible to the model. This is essential for preventing structural exploits and ensuring the validity of discovered alpha factors in the Indian options market.
+
+```python
+from alphagen_nifty.nifty_data import NiftyData
+data = NiftyData()
+print(data.n_days, data.n_features)
+# Output: (number of bars), 6
+```
